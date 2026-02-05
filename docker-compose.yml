@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./addressbook.db:/app/addressbook.db
+    environment:
+      - DATABASE_URL=sqlite+aiosqlite:///./addressbook.db
+    restart: unless-stopped
