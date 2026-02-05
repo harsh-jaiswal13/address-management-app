@@ -13,6 +13,10 @@ class Settings(BaseSettings):
     cors_methods: list[str] = ["*"]
     cors_headers: list[str] = ["*"]
     
+    # Logging settings
+    log_level: str = "INFO"
+    sql_log_level: str = "WARNING"
+    
     class Config:
         env_file = ".env"
 

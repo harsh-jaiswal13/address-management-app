@@ -58,6 +58,13 @@ docker-compose up --build
 docker-compose down
 ```
 
+4. **Docker Volumes:**
+   The application uses Docker volumes to persist data:
+   - `./addressbook.db`: Database file
+   - `./logs`: Application log files
+
+   Log files will be automatically created in the `logs/` directory on your host machine.
+
 ### Option 2: Local Development
 
 1. **Create a virtual environment:**
@@ -85,6 +92,47 @@ uvicorn app.main:app --reload
    - API: http://localhost:8000
    - Swagger UI: http://localhost:8000/docs
    - ReDoc: http://localhost:8000/redoc
+
+## Logging
+
+The application includes comprehensive logging at all layers:
+
+### Log Levels
+- **INFO**: Application startup/shutdown, service operations (create, update, delete)
+- **WARNING**: Validation failures, not found errors
+- **DEBUG**: Database queries, detailed operation tracking
+- **ERROR**: Server errors and exceptions
+
+### Configuration
+
+Set log levels in your `.env` file:
+
+```env
+# Available levels: DEBUG, INFO, WARNING, ERROR, CRITICAL
+LOG_LEVEL=INFO
+SQL_LOG_LEVEL=WARNING
+```
+
+### Log Files
+
+Logs are automatically created in the `logs/` directory:
+
+- **`logs/app.log`**: All application logs
+- **`logs/error.log`**: Error level logs only
+
+### Console Output
+
+All logs are also displayed in the console with timestamps and log levels for real-time monitoring.
+
+### Example Log Output
+
+```
+2026-02-05 09:30:15 - app.main - INFO - Starting application...
+2026-02-05 09:30:15 - app.main - INFO - Initializing database tables...
+2026-02-05 09:30:15 - app.main - INFO - Database initialization completed
+2026-02-05 09:30:15 - app.services.user - INFO - Attempting to create user with email: john@example.com
+2026-02-05 09:30:15 - app.services.user - INFO - User created successfully with id: 1, email: john@example.com
+```
 
 ## Example Usage
 
